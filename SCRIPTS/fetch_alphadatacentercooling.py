@@ -10,10 +10,10 @@ assessed. With git installed, the script clones and checks out that commit (git 
 content against the commit hash). Without git, it downloads GitHub's zip of the same commit.
 
 Usage (from the repository root):
-    python scripts/fetch_alphadatacentercooling.py
-    python scripts/fetch_alphadatacentercooling.py --dest external/AlphaDataCenterCooling
+    python SCRIPTS/fetch_alphadatacentercooling.py
+    python SCRIPTS/fetch_alphadatacentercooling.py --dest D:/somewhere/else
 
-Result: external/AlphaDataCenterCooling/ (about 80 MB), including
+Result: DATA/raw/alphadatacentercooling/ (about 80 MB), including
     Resources/AlphaDataCenterCooling_FMU.fmu          the simulator
     testing/RealWorld_Actions_Observations.csv        the real-plant log (29 MB)
 """
@@ -60,7 +60,7 @@ def with_zip(dest: Path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--dest", default="external/AlphaDataCenterCooling",
+    ap.add_argument("--dest", default="DATA/raw/alphadatacentercooling",
                     help="where to put it (default: %(default)s)")
     a = ap.parse_args()
     dest = Path(a.dest)
