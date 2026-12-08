@@ -4,7 +4,7 @@ Source:  Zenodo, 12 records, one per period (see RECORDS below)
 Paper:   A. Borghesi et al., "M100 ExaData: a data collection campaign on the CINECA's
          Marconi100 Tier-0 supercomputer", Scientific Data 10, 288 (2023).
          doi:10.1038/s41597-023-02174-3
-Licence: CC BY 4.0. Redistribution is allowed with attribution (see data/m100/README.md).
+Licence: CC BY 4.0. Redistribution is allowed with attribution (see DATA/README.md).
 Docs:    metric lists per plugin in the companion repository, https://gitlab.com/ecs-lab/exadata
 
 The dataset is a partitioned Parquet dataset (month -> plugin -> metric), shipped as one
@@ -23,14 +23,14 @@ Others (e.g. ipmi for per-node temperatures, which is large) can be added with -
 Default months: 21-04 to 22-09, when the cooling plugins have data.
 
 Usage (from the repository root):
-    python scripts/fetch_m100.py --list                      # show files and sizes, download nothing
-    python scripts/fetch_m100.py --months 22-06              # one month, to check the data first
-    python scripts/fetch_m100.py                             # the whole cooling period
-    python scripts/fetch_m100.py --plugins vertiv logics --months 21-04:21-12
-    python scripts/fetch_m100.py --keep-tarballs             # also keep the tarballs (resumable)
+    python SCRIPTS/fetch_m100.py --list                      # show files and sizes, download nothing
+    python SCRIPTS/fetch_m100.py --months 22-06              # one month, to check the data first
+    python SCRIPTS/fetch_m100.py                             # the whole cooling period
+    python SCRIPTS/fetch_m100.py --plugins vertiv logics --months 21-04:21-12
+    python SCRIPTS/fetch_m100.py --keep-tarballs             # also keep the tarballs (resumable)
 
-Result: data/raw/m100/<month partition>/<plugin partition>/<metric partition>/*.parquet
-A month is marked finished with data/raw/m100/_done/<month>.json and skipped on later runs.
+Result: DATA/raw/m100/<month partition>/<plugin partition>/<metric partition>/*.parquet
+A month is marked finished with DATA/raw/m100/_done/<month>.json and skipped on later runs.
 
 Note: checked against a locally built test archive only. Zenodo was not reachable from where
 this was written, so run --list and one small month first to confirm the record layout.
@@ -262,7 +262,7 @@ def main():
                     help="months as YY-MM or ranges YY-MM:YY-MM (default: %(default)s)")
     ap.add_argument("--plugins", nargs="+", default=DEFAULT_PLUGINS,
                     help="plugins to keep (default: %(default)s)")
-    ap.add_argument("--out", default="data/raw/m100", help="output folder (default: %(default)s)")
+    ap.add_argument("--out", default="DATA/raw/m100", help="output folder (default: %(default)s)")
     ap.add_argument("--list", action="store_true", help="show the files and sizes, download nothing")
     ap.add_argument("--keep-tarballs", action="store_true",
                     help="also save each month's full tarball (needs up to ~15 GB a month; lets a "
